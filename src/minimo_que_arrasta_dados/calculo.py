@@ -8,6 +8,31 @@ nunca estimado como fato. Derivado e cenario carregam formula.
 
 from __future__ import annotations
 
+from typing import TypedDict
+
+
+class Linha(TypedDict):
+    id: str
+    item: str
+    grupo: str
+    estado: str
+    valor_centavos: int | None
+    formula: str
+    fonte: str
+    vigencia: str
+
+
+class Resumo(TypedDict):
+    piso_centavos: int
+    piso_formatado: str
+    vigencia: str
+    inpc_data: str
+    fonte: str
+    validade_ate: str
+    itens_arrastados: list[str]
+    total_linhas: int
+    por_estado: dict[str, int]
+
 PISO_CENTAVOS = 174_300
 VIGENCIA = "2027-01-01"
 INPC_DATA = "2027-01-12"
@@ -31,8 +56,8 @@ def formatar_reais(centavos: int | None) -> str:
     return f"{sinal}R$ {inteiro},{valor % 100:02d}"
 
 
-def linhas_cascata() -> list[dict[str, object]]:
-    linhas: list[dict[str, object]] = [
+def linhas_cascata() -> list[Linha]:
+    linhas: list[Linha] = [
         {"id": "piso", "item": "Salário mínimo mensal", "grupo": "piso",
          "estado": "certo", "valor_centavos": PISO_CENTAVOS,
          "formula": "valor publicado no decreto", "fonte": FONTE,
@@ -89,7 +114,7 @@ def linhas_cascata() -> list[dict[str, object]]:
     return linhas
 
 
-def resumo() -> dict[str, object]:
+def resumo() -> Resumo:
     linhas = linhas_cascata()
     por_estado: dict[str, int] = {}
     for linha in linhas:

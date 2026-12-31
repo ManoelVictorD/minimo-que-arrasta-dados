@@ -5,18 +5,18 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from .calculo import csv_seguro, linhas_cascata, resumo
+from .calculo import Linha, Resumo, csv_seguro, linhas_cascata, resumo
 from .validate import validar_linhas
 
 RAIZ = Path(__file__).resolve().parents[2]
 
 
-def construir(raiz: Path = RAIZ) -> dict[str, object]:
+def construir(raiz: Path = RAIZ) -> dict[str, Resumo | list[Linha]]:
     linhas = linhas_cascata()
     problemas = validar_linhas(linhas)
     if problemas:
         raise ValueError("; ".join(problemas))
-    dados = {"resumo": resumo(), "linhas": linhas}
+    dados: dict[str, Resumo | list[Linha]] = {"resumo": resumo(), "linhas": linhas}
     processado = raiz / "data" / "processed"
     processado.mkdir(parents=True, exist_ok=True)
     (processado / "metricas.json").write_text(
@@ -34,4 +34,6 @@ def construir(raiz: Path = RAIZ) -> dict[str, object]:
 
 if __name__ == "__main__":
     resultado = construir()
-    print(f"build OK: {resultado['resumo']['total_linhas']} linhas da cascata")
+    resumo_final = resultado["resumo"]
+    assert isinstance(resumo_final, dict)
+    print(f"build OK: {resumo_final['total_linhas']} linhas da cascata")
