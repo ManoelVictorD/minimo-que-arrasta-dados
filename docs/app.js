@@ -1,4 +1,5 @@
 "use strict";
+if (window.top !== window.self) { document.documentElement.textContent = ""; }
 function el(id) { return document.getElementById(id); }
 var DADOS = window.DADOS_MINIMO || { resumo: {}, linhas: [] };
 var ordem = { chave: "valor_centavos", reverso: true };
@@ -72,7 +73,7 @@ function renderizar() {
   });
   var pendentes = DADOS.linhas.filter(function (l) { return l.estado === "pendente"; }).length;
   var resumoCartao = document.createElement("div"); resumoCartao.className = "kpi";
-  resumoCartao.innerHTML = "";
+  resumoCartao.textContent = "";
   var r1 = document.createElement("span"); r1.className = "kpi-rotulo";
   r1.textContent = "Itens pendentes no recorte";
   var r2 = document.createElement("strong"); r2.textContent = String(pendentes);
