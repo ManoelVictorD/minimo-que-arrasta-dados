@@ -1,0 +1,195 @@
+{
+  "linhas": [
+    {
+      "estado": "certo",
+      "fonte": "Decreto 13.219, 23/12/2026",
+      "formula": "valor publicado no decreto",
+      "grupo": "piso",
+      "id": "piso",
+      "item": "Salário mínimo mensal",
+      "valor_centavos": 174300,
+      "vigencia": "2027-01-01"
+    },
+    {
+      "estado": "derivado",
+      "fonte": "Decreto 13.219, 23/12/2026",
+      "formula": "174300 centavos / 30 dias",
+      "grupo": "piso",
+      "id": "piso-dia",
+      "item": "Piso por dia (cenário de 30 dias)",
+      "valor_centavos": 5810,
+      "vigencia": "2027-01-01"
+    },
+    {
+      "estado": "cenario",
+      "fonte": "Decreto 13.219, 23/12/2026",
+      "formula": "174300 centavos / 220 horas, divisor de cenário declarado",
+      "grupo": "piso",
+      "id": "piso-hora",
+      "item": "Piso por hora (cenário de 220 horas)",
+      "valor_centavos": 792,
+      "vigencia": "2027-01-01"
+    },
+    {
+      "estado": "derivado",
+      "fonte": "Decreto 13.219, 23/12/2026",
+      "formula": "174300 centavos x 12",
+      "grupo": "piso",
+      "id": "piso-ano-12",
+      "item": "Piso em 12 meses",
+      "valor_centavos": 2091600,
+      "vigencia": "2027-01-01"
+    },
+    {
+      "estado": "cenario",
+      "fonte": "Decreto 13.219, 23/12/2026",
+      "formula": "174300 centavos x 13, cenário com décimo terceiro",
+      "grupo": "piso",
+      "id": "piso-ano-13",
+      "item": "Piso em 13 salários (cenário)",
+      "valor_centavos": 2265900,
+      "vigencia": "2027-01-01"
+    },
+    {
+      "estado": "pendente",
+      "fonte": "divulgação prevista para 12/01/2027",
+      "formula": "índice só sai em 12/01/2027, valor não publicado",
+      "grupo": "pendente",
+      "id": "inpc",
+      "item": "INPC acima do piso",
+      "valor_centavos": null,
+      "vigencia": "2027-01-12"
+    },
+    {
+      "estado": "pendente",
+      "fonte": "Decreto 13.219, 23/12/2026",
+      "formula": "contribuicoes e beneficios atrelados ao piso: valor final depende de regra e índice, não publicado neste recorte",
+      "grupo": "beneficio",
+      "id": "inss",
+      "item": "INSS",
+      "valor_centavos": null,
+      "vigencia": "2027-01-01"
+    },
+    {
+      "estado": "derivado",
+      "fonte": "Decreto 13.219, 23/12/2026",
+      "formula": "1 x piso publicado, referência de escala, não é o valor do benefício",
+      "grupo": "beneficio",
+      "id": "inss-referencia",
+      "item": "INSS: referência de 1 piso",
+      "valor_centavos": 174300,
+      "vigencia": "2027-01-01"
+    },
+    {
+      "estado": "pendente",
+      "fonte": "Decreto 13.219, 23/12/2026",
+      "formula": "beneficio de prestacao continuada atrelado ao piso: valor final depende de regra e índice, não publicado neste recorte",
+      "grupo": "beneficio",
+      "id": "bpc",
+      "item": "BPC",
+      "valor_centavos": null,
+      "vigencia": "2027-01-01"
+    },
+    {
+      "estado": "derivado",
+      "fonte": "Decreto 13.219, 23/12/2026",
+      "formula": "1 x piso publicado, referência de escala, não é o valor do benefício",
+      "grupo": "beneficio",
+      "id": "bpc-referencia",
+      "item": "BPC: referência de 1 piso",
+      "valor_centavos": 174300,
+      "vigencia": "2027-01-01"
+    },
+    {
+      "estado": "pendente",
+      "fonte": "Decreto 13.219, 23/12/2026",
+      "formula": "contribuicao do microempreendedor individual: valor final depende de regra e índice, não publicado neste recorte",
+      "grupo": "beneficio",
+      "id": "mei",
+      "item": "MEI",
+      "valor_centavos": null,
+      "vigencia": "2027-01-01"
+    },
+    {
+      "estado": "derivado",
+      "fonte": "Decreto 13.219, 23/12/2026",
+      "formula": "1 x piso publicado, referência de escala, não é o valor do benefício",
+      "grupo": "beneficio",
+      "id": "mei-referencia",
+      "item": "MEI: referência de 1 piso",
+      "valor_centavos": 174300,
+      "vigencia": "2027-01-01"
+    },
+    {
+      "estado": "pendente",
+      "fonte": "Decreto 13.219, 23/12/2026",
+      "formula": "faixas do seguro-desemprego: valor final depende de regra e índice, não publicado neste recorte",
+      "grupo": "beneficio",
+      "id": "seguro-desemprego",
+      "item": "Seguro-desemprego",
+      "valor_centavos": null,
+      "vigencia": "2027-01-01"
+    },
+    {
+      "estado": "derivado",
+      "fonte": "Decreto 13.219, 23/12/2026",
+      "formula": "1 x piso publicado, referência de escala, não é o valor do benefício",
+      "grupo": "beneficio",
+      "id": "seguro-desemprego-referencia",
+      "item": "Seguro-desemprego: referência de 1 piso",
+      "valor_centavos": 174300,
+      "vigencia": "2027-01-01"
+    },
+    {
+      "estado": "cenario",
+      "fonte": "cenário declarado do painel",
+      "formula": "174300 centavos x 100 / 100, hipótese, não é o INPC",
+      "grupo": "cenario",
+      "id": "cenario-inpc-0",
+      "item": "Cenário hipotético de reajuste de 0%",
+      "valor_centavos": 174300,
+      "vigencia": "2027-01-12"
+    },
+    {
+      "estado": "cenario",
+      "fonte": "cenário declarado do painel",
+      "formula": "174300 centavos x 102 / 100, hipótese, não é o INPC",
+      "grupo": "cenario",
+      "id": "cenario-inpc-2",
+      "item": "Cenário hipotético de reajuste de 2%",
+      "valor_centavos": 177786,
+      "vigencia": "2027-01-12"
+    },
+    {
+      "estado": "cenario",
+      "fonte": "cenário declarado do painel",
+      "formula": "174300 centavos x 104 / 100, hipótese, não é o INPC",
+      "grupo": "cenario",
+      "id": "cenario-inpc-4",
+      "item": "Cenário hipotético de reajuste de 4%",
+      "valor_centavos": 181272,
+      "vigencia": "2027-01-12"
+    }
+  ],
+  "resumo": {
+    "fonte": "Decreto 13.219, 23/12/2026",
+    "inpc_data": "2027-01-12",
+    "itens_arrastados": [
+      "INSS",
+      "BPC",
+      "MEI",
+      "Seguro-desemprego"
+    ],
+    "piso_centavos": 174300,
+    "piso_formatado": "R$ 1.743,00",
+    "por_estado": {
+      "cenario": 5,
+      "certo": 1,
+      "derivado": 6,
+      "pendente": 5
+    },
+    "total_linhas": 17,
+    "validade_ate": "2027-02-28",
+    "vigencia": "2027-01-01"
+  }
+}

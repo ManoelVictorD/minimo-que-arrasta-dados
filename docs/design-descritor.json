@@ -1,0 +1,38 @@
+{
+ "nome": "minimo-que-arrasta-dados",
+ "tipo_interface": "holerite-gigante-dashboard",
+ "secoes": [
+  "faixa-topo",
+  "capa-holerite",
+  "filtros",
+  "abas-visoes",
+  "kpis-barras",
+  "cascata",
+  "tabela-detalhe",
+  "rodape"
+ ],
+ "header_nav": "faixa-verde-carimbo-sem-menu",
+ "cards": {
+  "geometria": "holerite-papel-pautado",
+  "raio": "4px",
+  "sombra": "suave-de-papel",
+  "colunas": 3
+ },
+ "tipografia": {
+  "display": "Trebuchet MS 800",
+  "corpo": "Trebuchet MS",
+  "escala": "1.25"
+ },
+ "espacamento": {
+  "ritmo": "24px",
+  "container": "1160px"
+ },
+ "grafico": "barras-cascata-com-estado",
+ "rolagem": "capa-holerite-abas-dashboard",
+ "cores": [
+  "#f3ecd9",
+  "#1f6b3a",
+  "#a63d1f",
+  "#e8b93e"
+ ]
+}

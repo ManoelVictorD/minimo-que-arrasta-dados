@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mínimo que Arrasta em Dados: o piso certo e o que ainda está pendente</title>
+<meta name="description" content="Dashboard completo do salário mínimo de R$ 1.743 a partir de 01/01/2027: cascata para INSS, BPC, MEI e seguro-desemprego, com certo, derivado, cenário e pendente separados.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="faixa-topo">
+  <p class="carimbo-topo">HOLERITE DA VIRADA</p>
+  <p>Decreto 13.219, 23/12/2026 · INPC só em 12/01/2027</p>
+</header>
+<main id="conteudo">
+  <section class="capa">
+    <div>
+      <h1>mínimo que arrasta</h1>
+      <p class="subtitulo">Um piso muda. Quatro contas mudam junto. Nem tudo já tem número.</p>
+      <p>O salário mínimo de <strong>R$ 1.743</strong> vale a partir de
+      01/01/2027 e arrasta INSS, BPC, MEI e seguro-desemprego. O INPC acima
+      do piso só sai em 12/01/2027. Este painel separa o que está
+      <strong>certo</strong>, o que é <strong>derivado</strong> com fórmula,
+      o que é <strong>cenário</strong> hipotético e o que segue
+      <strong>pendente</strong>, sem misturar os quatro.</p>
+      <p class="fonte">Fonte: Decreto 13.219, 23/12/2026. Recorte verificado
+      em 31/12/2026, válido até 28/02/2027.</p>
+    </div>
+    <aside class="holerite" aria-label="Resumo do piso">
+      <p class="holerite-rotulo">SALÁRIO MÍNIMO · 01/01/2027</p>
+      <p class="holerite-valor" id="piso-valor">R$ 1.743,00</p>
+      <p>INPC acima do piso: <strong>pendente até 12/01/2027</strong></p>
+      <p class="selo-certo">CERTO NO DECRETO</p>
+    </aside>
+  </section>
+
+  <section class="folha" aria-labelledby="titulo-filtros">
+    <h2 id="titulo-filtros">Filtros que cruzam o painel</h2>
+    <div class="grade-filtros">
+      <label>Estado do número
+        <select id="filtro-estado">
+          <option value="todos">Certo, derivado, cenário e pendente</option>
+          <option value="certo">Só certo</option>
+          <option value="derivado">Só derivado</option>
+          <option value="cenario">Só cenário</option>
+          <option value="pendente">Só pendente</option>
+        </select>
+      </label>
+      <label>Grupo
+        <select id="filtro-grupo">
+          <option value="todos">Todos os grupos</option>
+          <option value="piso">Piso</option>
+          <option value="beneficio">Benefícios arrastados</option>
+          <option value="cenario">Cenários</option>
+          <option value="pendente">Pendências</option>
+        </select>
+      </label>
+      <label>Buscar
+        <input id="busca" type="search" placeholder="INSS, BPC, cenário...">
+      </label>
+    </div>
+    <p id="status-filtro" role="status" aria-live="polite"></p>
+    <div class="acoes">
+      <button id="exportar-csv" type="button">Exportar CSV filtrado</button>
+      <button id="exportar-json" type="button">Exportar JSON filtrado</button>
+      <button id="copiar-resumo" type="button">Copiar resumo</button>
+    </div>
+  </section>
+
+  <nav class="abas" aria-label="Visões do painel">
+    <button type="button" data-aba="geral" aria-pressed="true">Visão geral</button>
+    <button type="button" data-aba="cascata" aria-pressed="false">Cascata</button>
+    <button type="button" data-aba="beneficios" aria-pressed="false">Benefícios</button>
+    <button type="button" data-aba="cenarios" aria-pressed="false">Cenários do INPC</button>
+    <button type="button" data-aba="distribuicao" aria-pressed="false">Distribuição</button>
+    <button type="button" data-aba="detalhe" aria-pressed="false">Detalhe e tabela</button>
+    <button type="button" data-aba="metodologia" aria-pressed="false">Metodologia</button>
+  </nav>
+
+  <section class="folha visao" id="visao-geral" aria-labelledby="titulo-geral">
+    <h2 id="titulo-geral">Visão geral: certo de um lado, pendente do outro</h2>
+    <div id="kpis" class="kpis"></div>
+    <div class="duas-colunas">
+      <div>
+        <h3>Comparativo de valores com número</h3>
+        <div id="grafico-barras"></div>
+        <p class="nota">Clique numa barra para abrir o detalhe. Pendente não
+        entra no gráfico: sem número publicado, sem barra inventada.</p>
+      </div>
+      <div>
+        <h3>Leitura executiva</h3>
+        <ul>
+          <li>O piso certo é R$ 1.743 a partir de 01/01/2027.</li>
+          <li>INSS, BPC, MEI e seguro-desemprego são arrastados, mas o valor
+          final de cada um não está neste recorte: entra como pendente.</li>
+          <li>A referência de 1 piso por benefício é escala derivada, nunca
+          o valor do benefício.</li>
+          <li>Cenário de reajuste é hipótese declarada até o INPC de
+          12/01/2027 sair.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="folha visao" id="visao-cascata" hidden aria-labelledby="titulo-cascata">
+    <h2 id="titulo-cascata">Cascata: do decreto ao bolso</h2>
+    <ol id="cascata" class="cascata"></ol>
+  </section>
+
+  <section class="folha visao" id="visao-beneficios" hidden aria-labelledby="titulo-beneficios">
+    <h2 id="titulo-beneficios">Benefícios arrastados</h2>
+    <div id="beneficios" class="kpis"></div>
+    <p class="nota">Cada cartão separa referência derivada de valor final
+    pendente. Clique para detalhar.</p>
+  </section>
+
+  <section class="folha visao" id="visao-cenarios" hidden aria-labelledby="titulo-cenarios">
+    <h2 id="titulo-cenarios">Cenários hipotéticos até o INPC sair</h2>
+    <div id="cenarios"></div>
+    <p class="nota">Hipótese de 0%, 2% e 4% sobre o piso, declarada como
+    cenário. Nenhum deles é o INPC de 12/01/2027.</p>
+  </section>
+
+  <section class="folha visao" id="visao-distribuicao" hidden aria-labelledby="titulo-distribuicao">
+    <h2 id="titulo-distribuicao">Distribuição e ranking</h2>
+    <div class="duas-colunas">
+      <div><h3>Linhas por estado do número</h3><div id="distribuicao"></div></div>
+      <div><h3>Ranking de valores</h3><ol id="ranking" class="ranking"></ol></div>
+    </div>
+  </section>
+
+  <section class="folha visao" id="visao-detalhe" hidden aria-labelledby="titulo-detalhe">
+    <h2 id="titulo-detalhe">Detalhe e tabela exportável</h2>
+    <div id="detalhe" class="detalhe" role="status" aria-live="polite">
+      <p>Selecione um cartão, barra ou linha para ver fórmula, fonte e vigência.</p>
+    </div>
+    <div class="tabela-caixa" tabindex="0" role="region" aria-label="Tabela da cascata">
+      <table id="tabela-dados">
+        <thead><tr>
+          <th><button type="button" data-ordenar="item">Item</button></th>
+          <th><button type="button" data-ordenar="grupo">Grupo</button></th>
+          <th><button type="button" data-ordenar="estado">Estado</button></th>
+          <th><button type="button" data-ordenar="valor_centavos">Valor</button></th>
+          <th>Fórmula</th><th>Fonte</th><th>Vigência</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p id="vazio-tabela" class="vazio" hidden>Nenhuma linha com esses filtros.
+    Limpe a busca ou volte o estado para todos.</p>
+  </section>
+
+  <section class="folha visao" id="visao-metodologia" hidden aria-labelledby="titulo-metodologia">
+    <h2 id="titulo-metodologia">Metodologia, qualidade e frescor</h2>
+    <ul>
+      <li><strong>Certo:</strong> valor publicado no Decreto 13.219 de 23/12/2026.</li>
+      <li><strong>Derivado:</strong> conta direta sobre o piso, fórmula ao lado.</li>
+      <li><strong>Cenário:</strong> hipótese declarada, divisor ou percentual
+      escolhidos pelo painel, nunca fato.</li>
+      <li><strong>Pendente:</strong> depende de regra ou do INPC de 12/01/2027;
+      valor null, exibido como não publicado.</li>
+      <li><strong>Frescor:</strong> recorte de 31/12/2026, válido até 28/02/2027,
+      com gate que falha ao vencer.</li>
+      <li><strong>Qualidade:</strong> contrato de dados, testes, fuzz, mutação,
+      axe, console silencioso e orçamento de performance no CI.</li>
+    </ul>
+    <p id="estado-dados" role="status">Carregando dados do painel.</p>
+    <button id="botao-recarregar" type="button">Recarregar dados</button>
+  </section>
+</main>
+<footer>
+  <p>Mínimo que Arrasta em Dados é projeto aberto (MIT) de Manoel Victor
+  Duarte. Não substitui o decreto, o INSS nem orientação trabalhista:
+  confira o valor oficial antes de pagar ou cobrar.</p>
+  <p><a href="https://github.com/ManoelVictorD/minimo-que-arrasta-dados">Código e dados no GitHub</a></p>
+</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

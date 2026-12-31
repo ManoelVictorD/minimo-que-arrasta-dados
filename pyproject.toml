@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=69,<100"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "minimo-que-arrasta-dados"
+version = "1.0.0"
+description = "Dashboard completo do salario minimo de R$ 1.743 a partir de 01/01/2027: cascata para INSS, BPC, MEI e seguro-desemprego com certo, derivado, cenario e pendente separados (Decreto 13.219, 23/12/2026)."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.12"
+dependencies = [
+    "duckdb==2.0.1",
+    "polars==2.2.0",
+    "pyarrow==26.0.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==9.2.0",
+    "coverage==7.18.0",
+    "pip-audit==2.10.1",
+    "nbformat==5.10.4",
+    "ipykernel==6.29.5",
+    "jupyter_client==8.6.3",
+    "mypy==2.5.0",
+    "ruff==0.17.7",
+    "playwright==1.57.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.coverage.run]
+source = ["src/minimo_que_arrasta_dados"]
+
+[tool.coverage.report]
+fail_under = 90
+show_missing = true
+
+[tool.mypy]
+python_version = "3.12"
+strict = false
+warn_unused_ignores = true
+mypy_path = "src"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E9", "F", "I", "UP", "B", "S"]
+ignore = ["S101"]

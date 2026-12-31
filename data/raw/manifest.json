@@ -1,0 +1,16 @@
+{
+  "fontes": [
+    {
+      "nome": "Decreto 13.219",
+      "data": "2026-12-23",
+      "descricao": "Salário mínimo de R$ 1.743 a partir de 01/01/2027."
+    },
+    {
+      "nome": "INPC acima do piso",
+      "data": "2027-01-12",
+      "descricao": "Índice só sai em 12/01/2027; até lá, pendente."
+    }
+  ],
+  "recorte_declarado": "Piso certo no decreto; INSS, BPC, MEI e seguro-desemprego arrastados sem valor final neste recorte; derivado e cenário com fórmula declarada.",
+  "validade_ate": "2027-02-28"
+}

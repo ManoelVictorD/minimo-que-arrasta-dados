@@ -1,0 +1,7 @@
+recorte,descricao,valor,unidade,status,fonte,data_fonte,observacao
+piso_2027,Salário mínimo mensal,1743,reais,publicado,Decreto 13.219,2026-12-23,Vale a partir de 01/01/2027
+inpc_acima_piso,INPC acima do piso,,percentual,nao_publicado,divulgação prevista,2027-01-12,Só sai em 12/01/2027
+inss,Valor final atrelado ao INSS,,reais,nao_publicado,Decreto 13.219,2026-12-23,Arrastado pelo piso sem valor final no recorte
+bpc,Valor final do BPC,,reais,nao_publicado,Decreto 13.219,2026-12-23,Arrastado pelo piso sem valor final no recorte
+mei,Contribuição do MEI,,reais,nao_publicado,Decreto 13.219,2026-12-23,Arrastada pelo piso sem valor final no recorte
+seguro_desemprego,Faixas do seguro-desemprego,,reais,nao_publicado,Decreto 13.219,2026-12-23,Arrastadas pelo piso sem valor final no recorte
