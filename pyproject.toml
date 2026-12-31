@@ -55,3 +55,7 @@ target-version = "py312"
 [tool.ruff.lint]
 select = ["E9", "F", "I", "UP", "B", "S"]
 ignore = ["S101"]
+
+# Fuzz com semente fixa: RNG deterministico e o objeto do teste.
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S311"]

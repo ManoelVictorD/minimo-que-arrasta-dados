@@ -3,7 +3,9 @@ from pathlib import Path
 
 from minimo_que_arrasta_dados.calculo import linhas_cascata
 from minimo_que_arrasta_dados.validate import (
-    frescor_vencido, validar_linhas, validar_manifesto,
+    frescor_vencido,
+    validar_linhas,
+    validar_manifesto,
 )
 
 RAIZ = Path(__file__).resolve().parent.parent

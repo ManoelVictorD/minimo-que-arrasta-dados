@@ -1,6 +1,11 @@
 from minimo_que_arrasta_dados.calculo import (
-    PISO_CENTAVOS, csv_seguro, filtrar, formatar_reais, linhas_cascata,
-    ordenar, resumo,
+    PISO_CENTAVOS,
+    csv_seguro,
+    filtrar,
+    formatar_reais,
+    linhas_cascata,
+    ordenar,
+    resumo,
 )
 
 
