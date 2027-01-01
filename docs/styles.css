@@ -88,3 +88,32 @@ footer a { color: #ffffff; text-decoration: underline; }
 }
 
 .tabela-caixa{overflow-x:auto;max-width:100%;min-width:0;}
+
+/* Cores forcadas do Windows (ESP-16): certo, derivado, cenario e
+   pendente se distinguem por estilo de borda e selo em texto, porque
+   verde, azul, amarelo e vermelho do holerite nao existem neste modo. */
+@media (forced-colors: active) {
+  body, .folha, .holerite, .kpi, .detalhe, table {
+    background: Canvas;
+    color: CanvasText;
+    border-color: CanvasText;
+    box-shadow: none;
+  }
+  .estado-certo { border-left: thick solid CanvasText; }
+  .estado-derivado { border-left: thick dashed CanvasText; }
+  .estado-cenario { border-left: thick dotted CanvasText; }
+  .estado-pendente { border-left: thick double CanvasText; }
+  .selo-certo, .holerite-valor, .kpi-rotulo { color: CanvasText; }
+  .trilho { background: Canvas; border: 1px solid CanvasText; }
+  .preenchimento { background: Highlight; forced-color-adjust: none; }
+  .preenchimento.estado-pendente { background: Canvas; }
+  button, .barra-linha, th button {
+    background: ButtonFace;
+    color: ButtonText;
+    border: 2px solid ButtonText;
+    forced-color-adjust: none;
+  }
+  a { color: LinkText; }
+  :focus-visible { outline: 3px solid Highlight; outline-offset: 3px; }
+  .abas [aria-selected="true"] { outline: 3px solid Highlight; outline-offset: 2px; }
+}

@@ -1,24 +1,69 @@
-# Runbook de operação: Mínimo que Arrasta em Dados
+# Mínimo que Arrasta em Dados: operação até o INPC sair
 
+## Calendário que manda neste painel
 
-## Contexto
+O Decreto 13.219, de 23/12/2026, fixa o salário mínimo em R$ 1.743 a
+partir de 01/01/2027. O INPC acima do piso só sai em 12/01/2027, e é
+ele que fecha INSS, BPC, MEI e seguro-desemprego. Até lá, o painel
+separa certo, derivado com fórmula, cenário hipotético de 0%, 2% e 4%
+e pendente sem valor. Recorte válido até 28/02/2027. O dia crítico da
+operação é 12/01/2027: é quando pendente vira número, ou vira erro
+publicado se alguém antecipar o índice.
 
-O salário mínimo de R$ 1.743 a partir de 01/01/2027 arrasta INSS, BPC, MEI e seguro-desemprego, mas o INPC acima do piso só sai em 12/01/2027. A cascata mistura número certo com número pendente e quem paga ou recebe erra a conta. Este dashboard completo separa certo, derivado com fórmula, cenário hipotético e pendente sem valor inventado.
+## Subida e reprodução do painel
 
-Fonte e data: Decreto 13.219, 23/12/2026; INPC previsto para 12/01/2027; recorte válido até 28/02/2027. Recorte declarado: o produto trabalha só com o que a fonte publica; o que a fonte não publica entra como não publicado, nunca como zero inventado. Frescor com validade declarada e gate que falha ao vencer, para ninguém usar regra vencida sem perceber.
+O painel é estático em `docs/`, gerado pelo pipeline Python. Para
+reproduzir do zero: `python scripts/reproduzir.py`, que regenera dados
+em `data/processed/`, relatório e painel do mesmo núcleo em
+`src/minimo_que_arrasta_dados/`. Antes de publicar, `python -m pytest -q`
+e a conferência das sete visões no navegador, com filtros de estado do
+número, grupo e busca cruzando KPIs, ranking e tabela exportável. A
+publicação é o GitHub Pages a partir da main; CI verde no HEAD é
+pré-requisito, incluindo ruff, mypy, axe e regressão visual.
 
-## Regras do produto
+## Saúde e frescor
 
-- Certo: só o piso publicado no decreto.
-- Derivado: conta direta sobre o piso com fórmula ao lado.
-- Cenário: hipótese declarada de divisor ou percentual, nunca fato.
-- Pendente: INPC e valores finais dos benefícios, valor null exibido como não publicado.
-- Filtros de estado, grupo e busca cruzam KPIs, gráficos, ranking e tabela exportável.
+O workflow `.github/workflows/frescor-dados.yml` roda semanalmente,
+cron `17 9 * * 1`, e o gate de `scripts/check_frescor.py` reprova
+quando a validade de 28/02/2027 vencer. Uptime vigia o painel no ar e
+abre issue se ele cair. Saúde de conteúdo se lê em
+https://manoelvictord.github.io/minimo-que-arrasta-dados/ : piso de
+R$ 1.743 como certo, pendentes exibidos como não publicado e fora dos
+gráficos de valor, cenário sempre rotulado como hipótese. Se qualquer
+benefício aparecer com valor final antes do INPC, isso é defeito
+bloqueante de conteúdo, mesmo com HTTP 200.
 
-## Stack e operação
+## Diagnóstico por sintoma
 
-Python 3.12 reproduzível, dados CSV e JSON versionados, dashboard estático em holerite pautado com sete visões, sem coleta de dado pessoal. Custo zero, código aberto MIT, português do Brasil, sem coleta de dado pessoal, sem segredo em código e sem rede desnecessária. Estados de carregamento, vazio e erro são tratados na interface; entrada extrema não quebra o fluxo e erro aparece em linguagem comum.
+Número de benefício diferente entre tabela e cartão: o cálculo tem
+fonte única em `src/minimo_que_arrasta_dados/calculo.py`, então
+divergência aponta dado processado velho; rode
+`python scripts/reproduzir.py` e confira o diff de
+`data/processed/metricas.json`. Ingestão recusando arquivo novo: o
+cabeçalho é fechado e a validação de estado fica em
+`src/minimo_que_arrasta_dados/validate.py`; erro nomeado ali é o
+contrato funcionando, não defeito. CSV exportado executando fórmula:
+a neutralização de célula perigosa é testada, procure regressão em
+`tests/test_report.py`. Tabela larga estourando no celular: o
+contêiner rolável focável de `docs/styles.css` é a contenção aprovada,
+com matriz de larguras em `tests/test_regressao_overflow_320_2026_12_21.py`.
 
-## Verificação
+## Rollback
 
-Testes automatizados, cobertura com piso medido, mutação dirigida quando o modelo a traz, fuzz de entradas, lint, typecheck, gate visual com console silencioso e acessibilidade, orçamento de performance e CI completo no GitHub. Detalhe executável em docs/MATRIZ-TESTES.md e vereditos em docs/ESPECIALISTAS.md.
+Rollback é reverter o commit na main e republicar o painel pelo
+Pages, regenerando `data/processed/` do núcleo revertido com
+`python scripts/reproduzir.py`. Não há banco nem conta de usuário para
+restaurar. Se o erro publicado foi valor de benefício, a volta vem com
+correção explícita no painel e registro no `CHANGELOG.md`, porque
+folha e contribuição podem ter sido montadas sobre o número errado.
+Resumo em `docs/ROLLBACK.md`.
+
+## Quem chamar e o que nunca fazer
+
+Dúvida e erro pelas issues do repositório, trazendo fonte e data se
+for dado novo. Vulnerabilidade pelo canal privado de `SECURITY.md`,
+com resposta inicial em até 7 dias. A decisão de incorporar o INPC,
+mudar cenário ou aposentar o recorte é do mantenedor, dono do
+repositório. Na ausência dele, ninguém preenche pendente com estimativa
+de mercado: o estado seguro é pendente visível, fórmula ao lado do
+derivado e o aviso de conferir o oficial antes de pagar ou cobrar.
